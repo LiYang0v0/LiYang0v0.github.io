@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="84" height="68" viewBox="0 0 84 68" fill="none">
+  <style>
+    .wing { transform-origin: 39px 33px; animation: wingbeat 0.14s ease-in-out infinite alternate; }
+    @keyframes wingbeat { from { transform: rotate(-14deg) scaleY(1); } to { transform: rotate(20deg) scaleY(0.35); } }
+    @media (prefers-reduced-motion: reduce) { .wing { animation: none; } }
+  </style>
+  <path d="M32 40L14 56L25 52L24 61L40 44Z" fill="#24766B"/>
+  <path d="M38 31C29 32 26 41 33 46C41 52 53 41 55 31Z" fill="#51998A"/>
+  <path d="M34 38C36 46 43 46 49 39C45 47 37 51 32 46Z" fill="#C8DBBC"/>
+  <path class="wing" d="M39 35C25 30 14 17 10 5C25 9 39 20 44 32Z" fill="#80ADA0"/>
+  <path class="wing" d="M39 33L16 11M39 34L21 18" stroke="#CEE0D4" stroke-width="1" stroke-linecap="round"/>
+  <path d="M45 35C42 26 48 19 55 20C63 21 64 30 57 34L49 39Z" fill="#377F73"/>
+  <path d="M53 32L49 38L57 34L59 30Z" fill="#A47878"/>
+  <path d="M61 25L82 21L62 28Z" fill="#254C4C"/>
+  <circle cx="56" cy="25" r="1.65" fill="#183C3D"/>
+  <circle cx="56.4" cy="24.5" r="0.5" fill="#FFF"/>
+</svg>

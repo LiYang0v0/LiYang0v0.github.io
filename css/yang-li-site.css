@@ -6,7 +6,7 @@
   --blue-soft: #2e8a78;
   --paper: #ffffff;
   --wash: #f5f7f9;
-  --max: 1120px;
+  --max: 1360px;
 }
 
 * {
@@ -37,7 +37,7 @@ a {
 }
 
 .nav {
-  max-width: 1220px;
+  max-width: var(--max);
   margin: 0 auto;
   padding: 12px 22px;
   display: flex;
@@ -125,7 +125,7 @@ a {
 
 .banner {
   width: 100%;
-  height: 210px;
+  height: 240px;
   overflow: hidden;
   border: 1px solid #e6e8eb;
   background: var(--wash);
@@ -148,14 +148,14 @@ a {
 
 .intro {
   display: grid;
-  grid-template-columns: 430px minmax(0, 1fr);
-  gap: 60px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+  gap: 64px;
   align-items: start;
 }
 
 .portrait {
   width: 100%;
-  max-width: 430px;
+  max-width: 500px;
   aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: 50% 50%;
@@ -618,8 +618,9 @@ footer a {
 }
 
 .footer-parade {
+  container-type: inline-size;
   position: relative;
-  height: 38px;
+  height: 88px;
   margin-top: 18px;
   border-top: 1px solid rgba(46, 138, 120, 0.16);
 }
@@ -718,9 +719,53 @@ footer a {
   animation-delay: -39s;
 }
 
+.footer-bird {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+.footer-bird img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bird-jay {
+  left: 73%;
+  bottom: 32px;
+  width: 72px;
+}
+
+.bird-jay img {
+  transform-origin: 50% 90%;
+  animation: jay-nod 7s ease-in-out infinite;
+}
+
+.bird-hummingbird {
+  left: 43%;
+  bottom: 32px;
+  width: 68px;
+}
+
+.bird-hummingbird img {
+  animation: hummingbird-hover 3s ease-in-out infinite;
+}
+
+@keyframes jay-nod {
+  0%, 75%, 100% { transform: rotate(0); }
+  82% { transform: rotate(-6deg); }
+  90% { transform: rotate(2deg); }
+}
+
+@keyframes hummingbird-hover {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(7px, -6px); }
+}
+
 @keyframes parade {
   from {
-    transform: translateX(calc(var(--max) + 90px));
+    transform: translateX(calc(100cqw + 50px));
   }
 
   to {
@@ -731,11 +776,12 @@ footer a {
 @media (max-width: 840px) {
   .nav {
     align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .nav-links {
     flex-wrap: wrap;
-    justify-content: flex-end;
+    justify-content: flex-start;
     font-size: 14px;
   }
 
@@ -762,6 +808,16 @@ footer a {
 
   .portrait {
     max-width: 230px;
+  }
+
+  .bird-jay {
+    left: 76%;
+    width: 58px;
+  }
+
+  .bird-hummingbird {
+    left: 37%;
+    width: 56px;
   }
 
   .research-grid {
@@ -793,4 +849,17 @@ footer a {
   .cv-date {
     text-align: left;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .critter,
+  .footer-bird img {
+    animation: none;
+    transform: none;
+  }
+
+  .critter-one { left: 8%; }
+  .critter-two { left: 28%; }
+  .critter-three { left: 56%; }
+  .critter-four { left: calc(100% - 38px); }
 }
